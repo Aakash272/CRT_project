@@ -6,5 +6,6 @@ import org.springframework.stereotype.Repository;
 
 @Repository
 public interface UserRepository extends JpaRepository<UserModel, Long> {
-
+UserModel getByName(String name);
+UserModel getByEmail(String email);
 }

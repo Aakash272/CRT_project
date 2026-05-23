@@ -79,4 +79,86 @@ public class UserController {
         userSerivce.deleteUserById(id);
         return "redirect:/users/students";
     }
+    @GetMapping("/updateOptions")
+    public String updateOptions(){
+
+        return "updateOptions";
+    }
+
+    @GetMapping("/searchById")
+    public String searchById(){
+
+        return "searchById";
+    }
+
+    @GetMapping("/searchByName")
+    public String searchByName(){
+
+        return "searchByName";
+    }
+
+    @GetMapping("/searchByEmail")
+    public String searchByEmail(){
+
+        return "searchByEmail";
+    }
+
+    @GetMapping("/searchByDescription")
+    public String searchByDescription(){
+
+        return "searchByDescription";
+    }
+
+    @GetMapping("/findStudentById")
+    public String findStudentById(@RequestParam Long id,
+                                  Model model){
+
+        UserModel user = userSerivce.getUserById(id);
+
+        model.addAttribute("user", user);
+
+        return "updateStudent";
+    }
+
+    @PostMapping("/updateStudent")
+    public String updateStudent(@ModelAttribute UserModel user){
+
+        userSerivce.create(user);
+
+        return "redirect:/users/students";
+    }
+
+    @GetMapping("/findStudentByName")
+    public String findStudentByName(@RequestParam String name,
+                                    Model model){
+
+        UserModel user = userSerivce.getUserByName(name);
+
+        model.addAttribute("user", user);
+
+        return "updateStudent";
+    }
+
+    @GetMapping("/findStudentByEmail")
+    public String findStudentByEmail(@RequestParam String email,
+                                     Model model){
+
+        UserModel user = userSerivce.getUserByEmail(email);
+
+        model.addAttribute("user", user);
+
+        return "updateStudent";
+    }
+
+    @PostMapping("/generate-ai-report")
+    public String generateAiReport(@ModelAttribute UserModel user, Model model) {
+
+        String report = userSerivce.generateAiReport(user);
+
+        user.setReport(report);
+
+        model.addAttribute("user", user);
+
+        return "aiReport";
+    }
 }

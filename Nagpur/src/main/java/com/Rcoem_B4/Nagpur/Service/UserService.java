@@ -16,4 +16,6 @@ public interface UserService {
     UserModel AddStudent(UserModel userModel);
 
     void DeleteStudent(Long id);
+    String generateAiReport(UserModel user);
+
 }

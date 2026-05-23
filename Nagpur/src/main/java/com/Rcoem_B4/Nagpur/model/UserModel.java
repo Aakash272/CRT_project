@@ -24,6 +24,10 @@ public class UserModel {
     private String email;
     @Column(name = "Discription")
     private String discription;
+    @Column(name = "hobby")
+    private String hobby;
 
+    @Column(length = 3000)
+    private String report;
 
 }
